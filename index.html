@@ -1,0 +1,95 @@
+{% extends "base.html" %}
+
+{% block title %}Home - AllPDFTools{% endblock %}
+
+{% block content %}
+<div class="text-center mb-5">
+    <h1 class="display-4 fw-bold text-primary mb-3">AllPDFTools</h1>
+    <p class="lead text-muted">Your complete PDF solution. Merge, split, compress, and convert PDF files with ease.</p>
+</div>
+
+<div class="row g-4">
+    <div class="col-md-4">
+        <div class="card tool-card h-100">
+            <div class="card-body text-center">
+                <i class="fas fa-object-group fa-3x text-primary mb-3"></i>
+                <h5 class="card-title">Merge PDF</h5>
+                <p class="card-text">Combine multiple PDF files into one document</p>
+                <a href="{{ url_for('merge_pdf') }}" class="btn btn-primary">Use Tool</a>
+            </div>
+        </div>
+    </div>
+    
+    <div class="col-md-4">
+        <div class="card tool-card h-100">
+            <div class="card-body text-center">
+                <i class="fas fa-cut fa-3x text-success mb-3"></i>
+                <h5 class="card-title">Split PDF</h5>
+                <p class="card-text">Extract specific pages or split PDF into multiple files</p>
+                <a href="{{ url_for('split_pdf') }}" class="btn btn-success">Use Tool</a>
+            </div>
+        </div>
+    </div>
+    
+    <div class="col-md-4">
+        <div class="card tool-card h-100">
+            <div class="card-body text-center">
+                <i class="fas fa-compress-alt fa-3x text-warning mb-3"></i>
+                <h5 class="card-title">Compress PDF</h5>
+                <p class="card-text">Reduce PDF file size while maintaining quality</p>
+                <a href="{{ url_for('compress_pdf') }}" class="btn btn-warning">Use Tool</a>
+            </div>
+        </div>
+    </div>
+    
+    <div class="col-md-4">
+        <div class="card tool-card h-100">
+            <div class="card-body text-center">
+                <i class="fas fa-tint fa-3x text-info mb-3"></i>
+                <h5 class="card-title">Watermark PDF</h5>
+                <p class="card-text">Add text watermarks to your PDF documents</p>
+                <a href="{{ url_for('watermark_pdf') }}" class="btn btn-info">Use Tool</a>
+            </div>
+        </div>
+    </div>
+    
+    <div class="col-md-4">
+        <div class="card tool-card h-100">
+            <div class="card-body text-center">
+                <i class="fas fa-font fa-3x text-secondary mb-3"></i>
+                <h5 class="card-title">Extract Text</h5>
+                <p class="card-text">Extract text content from PDF files</p>
+                <a href="{{ url_for('extract_text') }}" class="btn btn-secondary">Use Tool</a>
+            </div>
+        </div>
+    </div>
+    
+    <div class="col-md-4">
+        <div class="card tool-card h-100">
+            <div class="card-body text-center">
+                <i class="fas fa-exchange-alt fa-3x text-danger mb-3"></i>
+                <h5 class="card-title">Convert PDF</h5>
+                <p class="card-text">Convert between PDF and images formats</p>
+                <a href="{{ url_for('convert_pdf') }}" class="btn btn-danger">Use Tool</a>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="row mt-5">
+    <div class="col-12">
+        <div class="card">
+            <div class="card-body">
+                <h3 class="card-title">Why Choose AllPDFTools?</h3>
+                <ul class="list-unstyled">
+                    <li><i class="fas fa-check text-success me-2"></i>100% Free - No hidden costs</li>
+                    <li><i class="fas fa-check text-success me-2"></i>Secure - Files processed on our server and deleted immediately</li>
+                    <li><i class="fas fa-check text-success me-2"></i>No Watermarks - Clean output files</li>
+                    <li><i class="fas fa-check text-success me-2"></i>Easy to Use - Simple and intuitive interface</li>
+                    <li><i class="fas fa-check text-success me-2"></i>Fast Processing - Quick results</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,49 @@
+{% extends "base.html" %}
+
+{% block title %}Merge PDF - AllPDFTools{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-lg-8">
+        <div class="card">
+            <div class="card-header bg-primary text-white">
+                <h4 class="mb-0"><i class="fas fa-object-group me-2"></i>Merge PDF Files</h4>
+            </div>
+            <div class="card-body">
+                <p class="text-muted">Select multiple PDF files to merge into a single document.</p>
+                
+                <form id="mergeForm" enctype="multipart/form-data">
+                    <div class="mb-3">
+                        <label for="files" class="form-label">Select PDF Files</label>
+                        <input class="form-control" type="file" id="files" name="files" multiple accept=".pdf" required>
+                        <div class="form-text">You can select multiple PDF files. Maximum file size: 50MB each.</div>
+                    </div>
+                    
+                    <button type="submit" class="btn btn-primary w-100" id="mergeBtn">
+                        <i class="fas fa-object-group me-2"></i>Merge PDFs
+                    </button>
+                </form>
+                
+                <div id="progress" class="mt-3" style="display: none;">
+                    <div class="progress">
+                        <div class="progress-bar progress-bar-striped progress-bar-animated" style="width: 100%"></div>
+                    </div>
+                    <p class="text-center mt-2">Processing your files...</p>
+                </div>
+                
+                <div id="result" class="mt-3" style="display: none;">
+                    <div class="alert alert-success">
+                        <h5><i class="fas fa-check-circle me-2"></i>Success!</h5>
+                        <p>Your PDF files have been merged successfully.</p>
+                        <a href="#" class="btn btn-success" id="downloadLink">
+                            <i class="fas fa-download me-2"></i>Download Merged PDF
+                        </a>
+                    </div>
+                </div>
+                
+                <div id="error" class="alert alert-danger mt-3" style="display: none;"></div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

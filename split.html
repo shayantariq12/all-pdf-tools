@@ -1,0 +1,55 @@
+{% extends "base.html" %}
+
+{% block title %}Split PDF - AllPDFTools{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-lg-8">
+        <div class="card">
+            <div class="card-header bg-success text-white">
+                <h4 class="mb-0"><i class="fas fa-cut me-2"></i>Split PDF File</h4>
+            </div>
+            <div class="card-body">
+                <p class="text-muted">Upload a PDF file and specify which pages to extract (e.g., 1,3,5-8).</p>
+                
+                <form id="splitForm" enctype="multipart/form-data">
+                    <div class="mb-3">
+                        <label for="file" class="form-label">Select PDF File</label>
+                        <input class="form-control" type="file" id="file" name="file" accept=".pdf" required>
+                    </div>
+                    
+                    <div class="mb-3">
+                        <label for="pages" class="form-label">Pages to Extract</label>
+                        <input type="text" class="form-control" id="pages" name="pages" 
+                               placeholder="e.g., 1,3,5-8" required>
+                        <div class="form-text">Enter page numbers or ranges separated by commas</div>
+                    </div>
+                    
+                    <button type="submit" class="btn btn-success w-100" id="splitBtn">
+                        <i class="fas fa-cut me-2"></i>Split PDF
+                    </button>
+                </form>
+                
+                <div id="progress" class="mt-3" style="display: none;">
+                    <div class="progress">
+                        <div class="progress-bar progress-bar-striped progress-bar-animated" style="width: 100%"></div>
+                    </div>
+                    <p class="text-center mt-2">Processing your file...</p>
+                </div>
+                
+                <div id="result" class="mt-3" style="display: none;">
+                    <div class="alert alert-success">
+                        <h5><i class="fas fa-check-circle me-2"></i>Success!</h5>
+                        <p>Your PDF has been split successfully.</p>
+                        <a href="#" class="btn btn-success" id="downloadLink">
+                            <i class="fas fa-download me-2"></i>Download Split PDF
+                        </a>
+                    </div>
+                </div>
+                
+                <div id="error" class="alert alert-danger mt-3" style="display: none;"></div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

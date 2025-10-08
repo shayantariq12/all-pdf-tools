@@ -1,0 +1,6 @@
+flask
+PyPDF2
+pdf2image
+img2pdf
+pdfminer.six
+reportlab
